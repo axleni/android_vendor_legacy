@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="@string/cat_qs">
+        <SwitchPreferenceCompat
+            android:key="qs_show_brightness_slider"
+            android:title="@string/pref_qs_brightness_title"
+            android:summary="@string/pref_qs_brightness_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/cat_lockscreen">
+        <SwitchPreferenceCompat
+            android:key="lockscreen_show_battery_info"
+            android:title="@string/pref_ls_battery_title"
+            android:summary="@string/pref_ls_battery_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+</PreferenceScreen>
