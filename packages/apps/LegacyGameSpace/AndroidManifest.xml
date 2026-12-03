@@ -14,6 +14,10 @@
         android:icon="@drawable/ic_game_space"
         android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
 
+        <service
+            android:name=".GameOverlayService"
+            android:exported="false" />
+
         <activity
             android:name=".GameSpaceActivity"
             android:label="@string/game_space_name"
