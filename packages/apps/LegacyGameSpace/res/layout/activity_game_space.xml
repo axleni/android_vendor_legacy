@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#151719"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- HUD Status Atas (Baterai & Suhu) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_hud_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp">
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="10dp"
+            android:background="#D4A359" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:letterSpacing="0.08"
+            android:text="LEGACY GAME SPACE"
+            android:textColor="#FFDE9B"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txt_hud_telemetry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BAT --% | --°C"
+            android:textColor="#A5AAB3"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Daftar Kartu Game Horizontal -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_games"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:layout_weight="1"
+        android:clipToPadding="false" />
+
+    <!-- Dock Kontrol Bawah ala Realme Game Space -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_hud_pill"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="MODE PERFORMA &amp; FOKUS"
+            android:textColor="#D4A359"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/group_perf_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/mode_powersave"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="#D4A359"
+                android:text="Hemat"
+                android:textColor="#F3EFE6" />
+
+            <RadioButton
+                android:id="@+id/mode_balanced"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="#D4A359"
+                android:checked="true"
+                android:text="Seimbang"
+                android:textColor="#F3EFE6" />
+
+            <RadioButton
+                android:id="@+id/mode_pro"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="#D4A359"
+                android:text="Pro Gamer"
+                android:textColor="#FFDE9B" />
+        </RadioGroup>
+
+        <Switch
+            android:id="@+id/switch_dnd_game"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Blokir Notifikasi Mengganggu (DND)"
+            android:textColor="#F3EFE6" />
+    </LinearLayout>
+
+</LinearLayout>
