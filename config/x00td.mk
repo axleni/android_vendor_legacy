@@ -9,9 +9,9 @@ PRODUCT_SYSTEM_PROPERTIES += \
     ro.legacy.version=$(LEGACY_VERSION) \
     ro.legacy.codename=$(LEGACY_CODENAME) \
     ro.legacy.device=X00TD \
-    ro.config.ringtone=Legacy_Classic.ogg \
-    ro.config.notification_sound=Legacy_Chime.ogg \
-    ro.config.alarm_alert=Legacy_Morning.ogg
+    ro.config.ringtone=Legacy_morning.ogg \
+    ro.config.notification_sound=Legacy_classic.ogg \
+    ro.config.alarm_alert=Legacy_Old_Alarm_Clock.ogg
 
 # Manajemen LMKD agar multitasking tetap stabil di RAM 3GB-6GB
 PRODUCT_SYSTEM_PROPERTIES += \
