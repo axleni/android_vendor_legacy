@@ -3,7 +3,8 @@
 # ==========================================================
 
 PRODUCT_PACKAGES += \
-    SystemUILegacyOverlay
+    SystemUILegacyOverlay \
+    SettingsLegacyOverlay
 
 # Salin Boot Animation ke /system/media/bootanimation.zip
 PRODUCT_COPY_FILES += \
