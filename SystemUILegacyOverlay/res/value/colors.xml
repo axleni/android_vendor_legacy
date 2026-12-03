@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="legacy_surface_dark">#1A1C1E</color>
+    <color name="legacy_tile_inactive">#26292E</color>
+    <color name="legacy_tile_stroke">#3E434B</color>
+    <color name="legacy_accent_brass">#D4A359</color>
+</resources>
