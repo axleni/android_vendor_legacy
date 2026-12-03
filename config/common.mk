@@ -5,7 +5,8 @@
 PRODUCT_PACKAGES += \
     SystemUILegacyOverlay \
     SettingsLegacyOverlay \
-    FrameworkLegacyOverlay
+    FrameworkLegacyOverlay \
+    LegacyVault
 
 # Salin Boot Animation ke /system/media/bootanimation.zip
 PRODUCT_COPY_FILES += \
