@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "SystemUILegacyOverlay",
+    theme: "SystemUILegacy",
+    sdk_version: "current",
+    product_specific: true,
+}
