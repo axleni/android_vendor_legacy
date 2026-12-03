@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LegacyVault" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/legacy_bg_dark</item>
+        <item name="android:statusBarColor">@color/legacy_bg_dark</item>
+        <item name="android:navigationBarColor">@color/legacy_bg_dark</item>
+        <item name="colorPrimary">@color/legacy_brass</item>
+        <item name="colorSecondary">@color/legacy_brass_glint</item>
+        <item name="android:textColorPrimary">@color/legacy_text_primary</item>
+        <item name="android:textColorSecondary">@color/legacy_text_secondary</item>
+    </style>
+</resources>
