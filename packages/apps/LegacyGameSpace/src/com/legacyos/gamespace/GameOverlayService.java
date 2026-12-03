@@ -22,6 +22,7 @@ import java.util.Locale;
 public class GameOverlayService extends Service {
 
     private WindowManager windowManager;
+    private WindowManager.LayoutParams panelParams;
     private View panelView;
     private View fpsBadgeView;
     private TextView txtFps;
