@@ -1,0 +1,131 @@
+package com.legacyos.gamespace;
+
+import android.app.Service;
+import android.content.Intent;
+import android.graphics.PixelFormat;
+import android.os.IBinder;
+import android.provider.Settings;
+import android.view.Choreographer;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.TextView;
+import android.widget.ToggleButton;
+import java.util.Locale;
+
+public class GameOverlayService extends Service {
+
+    private WindowManager windowManager;
+    private View panelView;
+    private View fpsBadgeView;
+    private TextView txtFps;
+    private boolean fpsEnabled = false;
+
+    private int frameCount = 0;
+    private long lastFpsTimeNs = 0L;
+
+    private final Choreographer.FrameCallback frameCallback = new Choreographer.FrameCallback() {
+        @Override
+        public void doFrame(long frameTimeNanos) {
+            if (!fpsEnabled) return;
+
+            if (lastFpsTimeNs == 0L) {
+                lastFpsTimeNs = frameTimeNanos;
+            }
+            frameCount++;
+            long elapsedNs = frameTimeNanos - lastFpsTimeNs;
+            if (elapsedNs >= 1_000_000_000L) {
+                float fps = (frameCount * 1_000_000_000f) / elapsedNs;
+                if (txtFps != null) {
+                    txtFps.setText(String.format(Locale.US, "%.0f FPS", fps));
+                }
+                frameCount = 0;
+                lastFpsTimeNs = frameTimeNanos;
+            }
+            Choreographer.getInstance().postFrameCallback(this);
+        }
+    };
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        windowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
+        LayoutInflater inflater = LayoutInflater.from(this);
+
+        panelView = inflater.inflate(R.layout.overlay_quick_panel, null);
+        fpsBadgeView = inflater.inflate(R.layout.overlay_fps_badge, null);
+        txtFps = fpsBadgeView.findViewById(R.id.txt_fps_value);
+
+        WindowManager.LayoutParams panelParams = new WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                PixelFormat.TRANSLUCENT);
+        panelParams.gravity = Gravity.TOP | Gravity.END;
+        panelParams.x = 24;
+        panelParams.y = 180;
+        windowManager.addView(panelView, panelParams);
+
+        ToggleButton btnFps = panelView.findViewById(R.id.btn_quick_fps);
+        boolean initialFps = Settings.System.getInt(
+                getContentResolver(), "legacy_game_fps_counter", 0) == 1;
+        btnFps.setChecked(initialFps);
+        setFpsCounterEnabled(initialFps);
+
+        btnFps.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            Settings.System.putInt(
+                    getContentResolver(), "legacy_game_fps_counter", isChecked ? 1 : 0);
+            setFpsCounterEnabled(isChecked);
+        });
+    }
+
+    private void setFpsCounterEnabled(boolean enabled) {
+        fpsEnabled = enabled;
+        if (enabled) {
+            if (fpsBadgeView.getWindowToken() == null) {
+                WindowManager.LayoutParams badgeParams = new WindowManager.LayoutParams(
+                        WindowManager.LayoutParams.WRAP_CONTENT,
+                        WindowManager.LayoutParams.WRAP_CONTENT,
+                        WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                                | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+                        PixelFormat.TRANSLUCENT);
+                badgeParams.gravity = Gravity.TOP | Gravity.START;
+                badgeParams.x = 24;
+                badgeParams.y = 80;
+                windowManager.addView(fpsBadgeView, badgeParams);
+            } else {
+                fpsBadgeView.setVisibility(View.VISIBLE);
+            }
+            frameCount = 0;
+            lastFpsTimeNs = 0L;
+            Choreographer.getInstance().postFrameCallback(frameCallback);
+        } else {
+            Choreographer.getInstance().removeFrameCallback(frameCallback);
+            if (fpsBadgeView.getWindowToken() != null) {
+                fpsBadgeView.setVisibility(View.GONE);
+            }
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        Choreographer.getInstance().removeFrameCallback(frameCallback);
+        if (windowManager != null) {
+            if (fpsBadgeView != null && fpsBadgeView.getWindowToken() != null) {
+                windowManager.removeView(fpsBadgeView);
+            }
+            if (panelView != null && panelView.getWindowToken() != null) {
+                windowManager.removeView(panelView);
+            }
+        }
+        super.onDestroy();
+    }
+
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+}
