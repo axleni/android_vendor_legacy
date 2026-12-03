@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Latar belakang utama Settings (Dark Mode) -->
+    <color name="settingslib_background_device_default">#151719</color>
+    <color name="settingslib_surface_dark">#1F2226</color>
+
+    <!-- Aksen khas LegacyOS -->
+    <color name="legacy_settings_accent">#D4A359</color>
+    <color name="legacy_settings_card_stroke">#34383F</color>
+</resources>
