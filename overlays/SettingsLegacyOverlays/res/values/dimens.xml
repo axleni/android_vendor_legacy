@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sudut kartu pengaturan lebih tegas dibanding kapsul standar AOSP -->
+    <dimen name="settingslib_card_corner_radius">12dp</dimen>
+    <dimen name="settingslib_preference_min_height">64dp</dimen>
+</resources>
