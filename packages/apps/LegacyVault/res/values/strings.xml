@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LegacyVault</string>
+    <string name="legacy_vault_summary">Kustomisasi tampilan, status bar, &amp; perilaku sistem</string>
+    <string name="vault_header_title">LEGACY VAULT</string>
+    <string name="vault_header_subtitle">Neo-Legacy System Customizer</string>
+
+    <!-- Kategori & Opsi Awal -->
+    <string name="cat_statusbar">Status Bar &amp; Jam</string>
+    <string name="pref_clock_seconds_title">Tampilkan Detik pada Jam</string>
+    <string name="pref_clock_seconds_summary">Menampilkan detik secara real-time di status bar</string>
+    <string name="pref_battery_percent_title">Persentase Baterai di Dalam Ikon</string>
+    <string name="pref_battery_percent_summary">Menampilkan angka persentase daya pada ikon baterai</string>
+
+    <string name="cat_gestures">Tombol &amp; Gestur</string>
+    <string name="pref_dt2s_title">Ketuk Dua Kali untuk Tidur</string>
+    <string name="pref_dt2s_summary">Ketuk dua kali area kosong status bar untuk mematikan layar</string>
+    <string name="pref_torch_power_title">Senter Cepat Tombol Daya</string>
+    <string name="pref_torch_power_summary">Tekan lama tombol daya saat layar mati untuk menyalakan senter</string>
+</resources>
