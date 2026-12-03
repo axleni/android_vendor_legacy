@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sudut lebih tegas khas perangkat klasik & jarak antar-tile yang rapi -->
+    <dimen name="qs_corner_radius">14dp</dimen>
+    <dimen name="qs_tile_margin_horizontal">6dp</dimen>
+    <dimen name="qs_tile_margin_vertical">6dp</dimen>
+</resources>
