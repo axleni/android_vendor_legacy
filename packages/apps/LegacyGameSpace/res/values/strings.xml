@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_space_name">Legacy Game Space</string>
+    <string name="game_space_hud_title">LEGACY GAME SPACE</string>
+    <string name="game_space_perf_title">MODE PERFORMA &amp; FOKUS</string>
+    <string name="game_space_mode_powersave">Hemat</string>
+    <string name="game_space_mode_balanced">Seimbang</string>
+    <string name="game_space_mode_pro">Pro Gamer</string>
+    <string name="game_space_dnd_switch">Blokir Notifikasi Mengganggu (DND)</string>
+    <string name="game_space_btn_launch">MAIN</string>
+    <string name="game_space_overlay_title">LEGACY OVERLAY</string>
+    <string name="game_space_btn_clean_ram">BERSIHKAN RAM</string>
+</resources>
