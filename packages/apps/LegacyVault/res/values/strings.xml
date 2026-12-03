@@ -17,4 +17,33 @@
     <string name="pref_dt2s_summary">Ketuk dua kali area kosong status bar untuk mematikan layar</string>
     <string name="pref_torch_power_title">Senter Cepat Tombol Daya</string>
     <string name="pref_torch_power_summary">Tekan lama tombol daya saat layar mati untuk menyalakan senter</string>
+
+    <string name="cat_legacy_sections">Modul Kustomisasi</string>
+
+    <string name="nav_ui_title">Tampilan Neo-Legacy</string>
+    <string name="nav_ui_summary">Aksen warm brass, garis batas, &amp; respons taktil</string>
+
+    <string name="nav_statusbar_title">Status Bar &amp; Jam</string>
+    <string name="nav_statusbar_summary">Detik jam, indikator baterai, &amp; gestur ketuk dua kali</string>
+
+    <string name="nav_qs_title">Quick Settings</string>
+    <string name="nav_qs_summary">Pengaturan panel kontrol cepat</string>
+
+    <string name="nav_lockscreen_title">Lockscreen</string>
+    <string name="nav_lockscreen_summary">Informasi pengisian daya &amp; tampilan layar kunci</string>
+
+    <string name="cat_ui_accent">Estetika &amp; Taktil</string>
+    <string name="pref_brass_cards_title">Aksen Border Warm Brass</string>
+    <string name="pref_brass_cards_summary">Gunakan garis tepi kuningan halus pada kartu antarmuka</string>
+    <string name="pref_tactile_haptics_title">Getar Taktil Halus</string>
+    <string name="pref_tactile_haptics_summary">Berikan umpan balik getar ringan saat menekan kontrol</string>
+
+    <string name="cat_qs">Panel Quick Settings</string>
+    <string name="pref_qs_brightness_title">Tampilkan Slider Kecerahan</string>
+    <string name="pref_qs_brightness_summary">Tampilkan pengatur kecerahan di panel Quick Settings</string>
+
+    <string name="cat_lockscreen">Layar Kunci</string>
+    <string name="pref_ls_battery_title">Info Baterai di Lockscreen</string>
+    <string name="pref_ls_battery_summary">Tampilkan status pengisian daya atau daya tersisa</string>
+
 </resources>
