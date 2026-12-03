@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="legacy_bg_dark">#151719</color>
+    <color name="legacy_surface">#1F2226</color>
+    <color name="legacy_stroke">#3E434B</color>
+    <color name="legacy_brass">#D4A359</color>
+    <color name="legacy_brass_glint">#FFDE9B</color>
+    <color name="legacy_text_primary">#F3EFE6</color>
+    <color name="legacy_text_secondary">#A5AAB3</color>
+</resources>
