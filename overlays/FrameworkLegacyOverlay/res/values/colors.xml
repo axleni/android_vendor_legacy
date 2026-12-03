@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="legacy_framework_accent_light">#9E6B24</color>
+    <color name="legacy_dialog_bg_light">#FAF8F5</color>
+    <color name="legacy_dialog_stroke_light">#D6CFC2</color>
+</resources>
