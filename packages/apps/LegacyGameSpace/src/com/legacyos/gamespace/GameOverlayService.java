@@ -1,5 +1,7 @@
 package com.legacyos.gamespace;
 
+import android.app.ActivityManager;
+import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Intent;
 import android.graphics.PixelFormat;
@@ -10,8 +12,11 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.widget.ToggleButton;
+import java.util.List;
 import java.util.Locale;
 
 public class GameOverlayService extends Service {
@@ -20,6 +25,7 @@ public class GameOverlayService extends Service {
     private View panelView;
     private View fpsBadgeView;
     private TextView txtFps;
+    private ToggleButton btnDnd;
     private boolean fpsEnabled = false;
 
     private int frameCount = 0;
@@ -68,6 +74,12 @@ public class GameOverlayService extends Service {
         panelParams.y = 180;
         windowManager.addView(panelView, panelParams);
 
+        setupFpsButton();
+        setupDndButton();
+        setupCleanRamButton();
+    }
+
+    private void setupFpsButton() {
         ToggleButton btnFps = panelView.findViewById(R.id.btn_quick_fps);
         boolean initialFps = Settings.System.getInt(
                 getContentResolver(), "legacy_game_fps_counter", 0) == 1;
@@ -78,6 +90,75 @@ public class GameOverlayService extends Service {
             Settings.System.putInt(
                     getContentResolver(), "legacy_game_fps_counter", isChecked ? 1 : 0);
             setFpsCounterEnabled(isChecked);
+        });
+    }
+
+    private void setupDndButton() {
+        btnDnd = panelView.findViewById(R.id.btn_quick_dnd);
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        boolean isDndActive = false;
+
+        if (nm != null) {
+            int filter = nm.getCurrentInterruptionFilter();
+            isDndActive = (filter != NotificationManager.INTERRUPTION_FILTER_ALL);
+        }
+
+        btnDnd.setChecked(isDndActive);
+        btnDnd.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (nm == null) return;
+            if (!nm.isNotificationPolicyAccessGranted()) {
+                btnDnd.setChecked(false);
+                Toast.makeText(
+                        this,
+                        "Izinkan akses Do Not Disturb terlebih dahulu",
+                        Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                return;
+            }
+
+            nm.setInterruptionFilter(isChecked
+                    ? NotificationManager.INTERRUPTION_FILTER_PRIORITY
+                    : NotificationManager.INTERRUPTION_FILTER_ALL);
+            Settings.System.putInt(
+                    getContentResolver(), "legacy_game_dnd", isChecked ? 1 : 0);
+        });
+    }
+
+    private void setupCleanRamButton() {
+        Button btnCleanRam = panelView.findViewById(R.id.btn_quick_clean_ram);
+        btnCleanRam.setOnClickListener(v -> {
+            ActivityManager am = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            if (am == null) return;
+
+            ActivityManager.MemoryInfo beforeMem = new ActivityManager.MemoryInfo();
+            am.getMemoryInfo(beforeMem);
+            long beforeAvailMb = beforeMem.availMem / (1024L * 1024L);
+
+            List<ActivityManager.RunningAppProcessInfo> procs = am.getRunningAppProcesses();
+            if (procs != null) {
+                for (ActivityManager.RunningAppProcessInfo proc : procs) {
+                    if (proc.importance > ActivityManager.RunningAppProcessInfo.IMPORTANCE_SERVICE
+                            && proc.pkgList != null) {
+                        for (String pkg : proc.pkgList) {
+                            if (!getPackageName().equals(pkg)) {
+                                am.killBackgroundProcesses(pkg);
+                            }
+                        }
+                    }
+                }
+            }
+
+            ActivityManager.MemoryInfo afterMem = new ActivityManager.MemoryInfo();
+            am.getMemoryInfo(afterMem);
+            long afterAvailMb = afterMem.availMem / (1024L * 1024L);
+            long freedMb = Math.max(0L, afterAvailMb - beforeAvailMb);
+
+            Toast.makeText(
+                    this,
+                    String.format(Locale.US, "RAM dibersihkan (+%d MB lega)", freedMb),
+                    Toast.LENGTH_SHORT).show();
         });
     }
 
