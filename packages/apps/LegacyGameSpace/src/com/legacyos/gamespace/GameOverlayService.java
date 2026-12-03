@@ -10,6 +10,7 @@ import android.provider.Settings;
 import android.view.Choreographer;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -22,7 +23,6 @@ import java.util.Locale;
 public class GameOverlayService extends Service {
 
     private WindowManager windowManager;
-    private WindowManager.LayoutParams panelParams;
     private View panelView;
     private View fpsBadgeView;
     private TextView txtFps;
@@ -64,7 +64,7 @@ public class GameOverlayService extends Service {
         fpsBadgeView = inflater.inflate(R.layout.overlay_fps_badge, null);
         txtFps = fpsBadgeView.findViewById(R.id.txt_fps_value);
 
-        WindowManager.LayoutParams panelParams = new WindowManager.LayoutParams(
+        final WindowManager.LayoutParams panelParams = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
@@ -74,6 +74,37 @@ public class GameOverlayService extends Service {
         panelParams.x = 24;
         panelParams.y = 180;
         windowManager.addView(panelView, panelParams);
+
+        panelView.setOnTouchListener(new View.OnTouchListener() {
+            private int initialX;
+            private int initialY;
+            private float initialTouchX;
+            private float initialTouchY;
+
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                switch (event.getAction()) {
+                    case MotionEvent.ACTION_DOWN:
+                        initialX = panelParams.x;
+                        initialY = panelParams.y;
+                        initialTouchX = event.getRawX();
+                        initialTouchY = event.getRawY();
+                        return false;
+
+                    case MotionEvent.ACTION_MOVE:
+                        float dx = event.getRawX() - initialTouchX;
+                        float dy = event.getRawY() - initialTouchY;
+                        if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+                            panelParams.x = Math.max(0, initialX - (int) dx);
+                            panelParams.y = Math.max(0, initialY + (int) dy);
+                            windowManager.updateViewLayout(panelView, panelParams);
+                            return true;
+                        }
+                        return false;
+                }
+                return false;
+            }
+        });
 
         setupFpsButton();
         setupDndButton();
