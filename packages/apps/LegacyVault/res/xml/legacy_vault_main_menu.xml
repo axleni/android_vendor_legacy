@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:title="@string/cat_legacy_sections">
+
+        <Preference
+            android:key="nav_neo_legacy_ui"
+            android:title="@string/nav_ui_title"
+            android:summary="@string/nav_ui_summary" />
+
+        <Preference
+            android:key="nav_statusbar"
+            android:title="@string/nav_statusbar_title"
+            android:summary="@string/nav_statusbar_summary" />
+
+        <Preference
+            android:key="nav_qs"
+            android:title="@string/nav_qs_title"
+            android:summary="@string/nav_qs_summary" />
+
+        <Preference
+            android:key="nav_lockscreen"
+            android:title="@string/nav_lockscreen_title"
+            android:summary="@string/nav_lockscreen_summary" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>
